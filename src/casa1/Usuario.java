@@ -1,4 +1,40 @@
 package casa1;
 
 public class Usuario {
+    private int id;
+    private String username;
+    private String correo;
+    private boolean activo;
+    private static int contadorUsuarios = 0;
+
+    public Usuario(String username, String correo) {
+        this.id = ++contadorUsuarios;
+        this.username = username;
+        this.correo = correo;
+        this.activo = true;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public String getCorreo() {
+        return correo;
+    }
+
+    public boolean isActivo() {
+        return activo;
+    }
+
+    public static int getContadorUsuarios() {
+        return contadorUsuarios;
+    }
+
+    public String resumen() {
+        return "#" + id + " " + username + " <" + correo + "> [" + (activo ? "ON" : "OFF") + "]";
+    }
 }
